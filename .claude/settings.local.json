@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(npx next *)",
+      "Bash(node -e \"const { Instrument_Serif } = require\\('next/font/google'\\); console.log\\(typeof Instrument_Serif\\);\")",
+      "WebFetch(domain:unsplash.com)",
+      "Bash(Remove-Item \"src\\\\components\\\\sections\\\\marquee-ticker.tsx\", \"src\\\\components\\\\sections\\\\statement-section.tsx\", \"src\\\\components\\\\ui\\\\button.tsx\" -Force)"
+    ]
+  }
+}

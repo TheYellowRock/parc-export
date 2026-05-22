@@ -6,7 +6,6 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -22,42 +21,17 @@ const contactSchema = z.object({
   fullName: z.string().min(2, "Champ requis"),
   company: z.string().min(2, "Champ requis"),
   email: z.string().email("Email invalide"),
-  phone: z.string().min(6, "Champ requis"),
-  vehicleType: z.string().min(1, "Sélection requise"),
   vehicleCount: z.string().min(1, "Sélection requise"),
-  averageYear: z.string().min(1, "Sélection requise"),
-  averageMileage: z.string().min(1, "Sélection requise"),
   message: z.string().optional(),
 });
 
 type ContactFormValues = z.infer<typeof contactSchema>;
 
-const vehicleTypes = [
-  { value: "tracteurs", label: "Tracteurs routiers" },
-  { value: "porteurs", label: "Porteurs" },
-  { value: "utilitaires", label: "Véhicules utilitaires" },
-  { value: "mixte", label: "Mixte" },
-] as const;
-
 const vehicleCounts = [
-  { value: "5-10", label: "5-10" },
-  { value: "10-20", label: "10-20" },
-  { value: "20-35", label: "20-35" },
-  { value: "35-50", label: "35-50" },
-  { value: "50-plus", label: "50+" },
-] as const;
-
-const averageYears = [
-  { value: "avant-2018", label: "Avant 2018" },
-  { value: "2018-2020", label: "2018-2020" },
-  { value: "2020-2022", label: "2020-2022" },
-  { value: "2022+", label: "2022+" },
-] as const;
-
-const averageMileages = [
-  { value: "moins-500k", label: "Moins de 500k km" },
-  { value: "500k-800k", label: "500k-800k km" },
-  { value: "plus-800k", label: "Plus de 800k km" },
+  { value: "3-5", label: "3 à 5 unités" },
+  { value: "6-15", label: "6 à 15 unités" },
+  { value: "16-30", label: "16 à 30 unités" },
+  { value: "30+", label: "Plus de 30 unités" },
 ] as const;
 
 export function ContactSection() {
@@ -69,11 +43,7 @@ export function ContactSection() {
       fullName: "",
       company: "",
       email: "",
-      phone: "",
-      vehicleType: "",
       vehicleCount: "",
-      averageYear: "",
-      averageMileage: "",
       message: "",
     },
   });
@@ -102,193 +72,146 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="bg-white px-8 py-32 md:px-16 md:py-40">
-      <div className="mx-auto max-w-7xl">
-        <p className="mb-16 font-sans text-xs tracking-[0.3em] text-[#0a0a0a] uppercase">
+    <section
+      id="contact"
+      className="grid lg:grid-cols-2 border-t border-[#d4cfc5]"
+    >
+      {/* Left */}
+      <div className="px-8 py-28 md:px-16 bg-[#f5f2ec] border-b border-[#d4cfc5] lg:border-b-0 lg:border-r">
+        <p className="font-sans text-[0.72rem] font-medium tracking-[0.2em] uppercase text-[#6b6b6b] mb-4">
           Contact
         </p>
-        <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
-          <div>
-            <h2 className="font-heading max-w-sm text-6xl leading-none tracking-wide text-[#0a0a0a] uppercase md:text-7xl">
-              Obtenez une offre gratuite.
-            </h2>
-            <p className="mt-6 max-w-xs font-sans text-base leading-relaxed text-[#444444]">
-              Remplissez ce formulaire. Nous analysons votre parc et revenons
-              vers vous sous 48 heures.
-            </p>
-            <div className="mt-10 flex flex-col gap-3 font-sans text-sm text-[#888888]">
-              <span>contact@parc-export.com</span>
-              <span>Disponible 7j/7</span>
-              <span>Transactions confidentielles</span>
-            </div>
-          </div>
+        <h2 className="font-heading text-[clamp(2.5rem,4vw,3.8rem)] leading-none tracking-[0.02em] text-[#0e0e0e] mb-8">
+          Parlons<br />de votre parc.
+        </h2>
+        <p className="font-sans text-[1rem] leading-[1.75] text-[#3a3a3a] max-w-[420px] mb-6">
+          Vous avez des unités à céder cette année — renouvellement de flotte, réduction
+          d&apos;activité, ou simplement des tracteurs qui travaillent moins. Envoyez-nous la
+          liste et nous revenons vers vous sous 72h avec une offre chiffrée.
+        </p>
+        <p className="font-sans text-[1rem] leading-[1.75] text-[#3a3a3a] max-w-[420px] mb-10">
+          Pas de visite préalable obligatoire. Pas de rapport d&apos;expertise à commander. Juste
+          une liste et une réponse rapide.
+        </p>
 
-          <form
-            onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col gap-6"
-            noValidate
-          >
-            <div className="grid gap-6 sm:grid-cols-2">
-              <Field
-                label="Nom complet"
-                htmlFor="fullName"
-                error={errors.fullName?.message}
-              >
-                <Input id="fullName" autoComplete="name" {...register("fullName")} />
-              </Field>
-              <Field
-                label="Société de transport"
-                htmlFor="company"
-                error={errors.company?.message}
-              >
-                <Input id="company" {...register("company")} />
-              </Field>
-            </div>
-            <div className="grid gap-6 sm:grid-cols-2">
-              <Field
-                label="Email professionnel"
-                htmlFor="email"
-                error={errors.email?.message}
-              >
-                <Input
-                  id="email"
-                  type="email"
-                  autoComplete="email"
-                  {...register("email")}
-                />
-              </Field>
-              <Field
-                label="Téléphone direct"
-                htmlFor="phone"
-                error={errors.phone?.message}
-              >
-                <Input id="phone" type="tel" autoComplete="tel" {...register("phone")} />
-              </Field>
-            </div>
-
-            <Field label="Type de véhicules" error={errors.vehicleType?.message}>
-              <Controller
-                name="vehicleType"
-                control={control}
-                render={({ field }) => (
-                  <Select
-                    value={field.value || null}
-                    onValueChange={(v) => field.onChange(v ?? "")}
-                  >
-                    <SelectTrigger id="vehicleType" className="w-full">
-                      <SelectValue placeholder="Sélectionner" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {vehicleTypes.map((opt) => (
-                        <SelectItem key={opt.value} value={opt.value}>
-                          {opt.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                )}
-              />
-            </Field>
-
-            <div className="grid gap-6 sm:grid-cols-2">
-              <Field label="Nombre de véhicules à céder" error={errors.vehicleCount?.message}>
-                <Controller
-                  name="vehicleCount"
-                  control={control}
-                  render={({ field }) => (
-                    <Select
-                      value={field.value || null}
-                      onValueChange={(v) => field.onChange(v ?? "")}
-                    >
-                      <SelectTrigger id="vehicleCount" className="w-full">
-                        <SelectValue placeholder="Sélectionner" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {vehicleCounts.map((opt) => (
-                          <SelectItem key={opt.value} value={opt.value}>
-                            {opt.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  )}
-                />
-              </Field>
-              <Field label="Année moyenne" error={errors.averageYear?.message}>
-                <Controller
-                  name="averageYear"
-                  control={control}
-                  render={({ field }) => (
-                    <Select
-                      value={field.value || null}
-                      onValueChange={(v) => field.onChange(v ?? "")}
-                    >
-                      <SelectTrigger id="averageYear" className="w-full">
-                        <SelectValue placeholder="Sélectionner" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {averageYears.map((opt) => (
-                          <SelectItem key={opt.value} value={opt.value}>
-                            {opt.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  )}
-                />
-              </Field>
-            </div>
-
-            <Field label="Kilométrage moyen" error={errors.averageMileage?.message}>
-              <Controller
-                name="averageMileage"
-                control={control}
-                render={({ field }) => (
-                  <Select
-                    value={field.value || null}
-                    onValueChange={(v) => field.onChange(v ?? "")}
-                  >
-                    <SelectTrigger id="averageMileage" className="w-full">
-                      <SelectValue placeholder="Sélectionner" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {averageMileages.map((opt) => (
-                        <SelectItem key={opt.value} value={opt.value}>
-                          {opt.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                )}
-              />
-            </Field>
-
-            <Field label="Message (optionnel)" htmlFor="message">
-              <Textarea id="message" rows={4} {...register("message")} />
-            </Field>
-
-            {status === "success" ? (
-              <p className="font-sans text-sm text-[#0a0a0a]">
-                Demande envoyée. Nous revenons vers vous sous 48h.
-              </p>
-            ) : null}
-            {status === "error" ? (
-              <p className="font-sans text-sm text-destructive">
-                Envoi impossible. Réessayez ou écrivez à contact@parc-export.com
-              </p>
-            ) : null}
-
-            <Button
-              type="submit"
-              variant="cta"
-              size="lg"
-              className="w-full font-sans font-semibold tracking-wide uppercase"
-              disabled={isSubmitting}
+        <div className="border-t border-[#d4cfc5]">
+          <div className="flex flex-col gap-0.5 py-5 border-b border-[#d4cfc5]">
+            <span className="font-sans text-[0.72rem] font-medium tracking-[0.15em] uppercase text-[#6b6b6b]">
+              Email
+            </span>
+            <a
+              href="mailto:contact@parc-export.com"
+              className="font-sans text-[1rem] text-[#0e0e0e] hover:underline"
             >
-              Envoyer ma demande
-            </Button>
-          </form>
+              contact@parc-export.com
+            </a>
+          </div>
+          <div className="flex flex-col gap-0.5 py-5 border-b border-[#d4cfc5]">
+            <span className="font-sans text-[0.72rem] font-medium tracking-[0.15em] uppercase text-[#6b6b6b]">
+              Zone d&apos;intervention
+            </span>
+            <span className="font-sans text-[1rem] text-[#0e0e0e]">France métropolitaine</span>
+          </div>
         </div>
+      </div>
+
+      {/* Right — form */}
+      <div className="px-8 py-28 md:px-16 bg-[#ede9e1]">
+        <p className="font-heading text-[2rem] tracking-[0.04em] text-[#0e0e0e] mb-8">
+          Demande d&apos;offre rapide
+        </p>
+
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5" noValidate>
+          <Field label="Nom & Prénom" htmlFor="fullName" error={errors.fullName?.message}>
+            <Input
+              id="fullName"
+              autoComplete="name"
+              placeholder="Jean Dupont"
+              className="bg-[#f5f2ec] border-[#d4cfc5] focus:border-[#0e0e0e]"
+              {...register("fullName")}
+            />
+          </Field>
+
+          <Field label="Entreprise" htmlFor="company" error={errors.company?.message}>
+            <Input
+              id="company"
+              placeholder="Transports Dupont SAS"
+              className="bg-[#f5f2ec] border-[#d4cfc5] focus:border-[#0e0e0e]"
+              {...register("company")}
+            />
+          </Field>
+
+          <Field label="Email professionnel" htmlFor="email" error={errors.email?.message}>
+            <Input
+              id="email"
+              type="email"
+              autoComplete="email"
+              placeholder="j.dupont@transports-dupont.fr"
+              className="bg-[#f5f2ec] border-[#d4cfc5] focus:border-[#0e0e0e]"
+              {...register("email")}
+            />
+          </Field>
+
+          <Field
+            label="Nombre d'unités à céder"
+            error={errors.vehicleCount?.message}
+          >
+            <Controller
+              name="vehicleCount"
+              control={control}
+              render={({ field }) => (
+                <Select
+                  value={field.value || null}
+                  onValueChange={(v) => field.onChange(v ?? "")}
+                >
+                  <SelectTrigger id="vehicleCount" className="w-full bg-[#f5f2ec] border-[#d4cfc5]">
+                    <SelectValue placeholder="Sélectionner..." />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {vehicleCounts.map((opt) => (
+                      <SelectItem key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            />
+          </Field>
+
+          <Field label="Informations complémentaires (optionnel)" htmlFor="message">
+            <Textarea
+              id="message"
+              rows={3}
+              placeholder="Marques, années, kilométrages approximatifs..."
+              className="bg-[#f5f2ec] border-[#d4cfc5] focus:border-[#0e0e0e]"
+              {...register("message")}
+            />
+          </Field>
+
+          {status === "success" ? (
+            <p className="font-sans text-sm text-[#0e0e0e]">
+              Demande envoyée. Nous revenons vers vous sous 72h.
+            </p>
+          ) : null}
+          {status === "error" ? (
+            <p className="font-sans text-sm text-destructive">
+              Envoi impossible. Réessayez ou écrivez à contact@parc-export.com
+            </p>
+          ) : null}
+
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full bg-[#0e0e0e] text-[#f5f2ec] font-sans text-[0.8rem] font-medium tracking-[0.15em] uppercase py-[1.1rem] hover:bg-[#2a2a2a] transition-colors disabled:opacity-50 mt-1"
+          >
+            Envoyer la demande
+          </button>
+
+          <p className="font-sans text-[0.75rem] text-[#6b6b6b] leading-[1.5]">
+            Réponse sous 72h ouvrées. Aucun engagement de votre part à ce stade.
+          </p>
+        </form>
       </div>
     </section>
   );
@@ -306,8 +229,11 @@ function Field({
   children: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-2">
-      <Label htmlFor={htmlFor} className="font-sans text-sm font-medium text-[#0a0a0a]">
+    <div className="flex flex-col gap-1.5">
+      <Label
+        htmlFor={htmlFor}
+        className="font-sans text-[0.72rem] font-medium tracking-[0.12em] uppercase text-[#6b6b6b]"
+      >
         {label}
       </Label>
       {children}

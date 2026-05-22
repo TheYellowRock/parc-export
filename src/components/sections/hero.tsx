@@ -1,61 +1,94 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
-
 const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=2400&q=80";
+  "https://images.unsplash.com/photo-1695222833131-54ee679ae8e5?auto=format&fit=crop&w=2400&q=85";
+
+const STATS = [
+  { number: "72h", label: "Offre ferme" },
+  { number: "3+", label: "Unités min." },
+  { number: "0", label: "Intermédiaire" },
+  { number: "2 sem.", label: "Enlèvement" },
+] as const;
 
 export function Hero() {
   return (
-    <section
-      id="hero"
-      className="relative flex min-h-screen flex-col items-center justify-center bg-[#0a0a0a] px-8 py-20 md:px-16"
-    >
+    <section className="relative min-h-screen flex flex-col">
+      {/* Image */}
       <Image
         src={HERO_IMAGE}
         alt=""
         fill
         priority
-        className="object-cover"
+        className="object-cover object-center"
         sizes="100vw"
       />
-      <div
-        className="absolute inset-0 bg-[rgba(0,0,0,0.72)]"
-        aria-hidden
-      />
-      <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center text-center">
-        <h1 className="font-heading leading-[0.9] tracking-wide text-white uppercase">
-          <span className="block text-8xl md:text-[120px] lg:text-[160px]">
-            Vous vendez
-          </span>
-          <span className="mt-2 block text-8xl text-[#F5C400] md:text-[120px] lg:text-[160px]">
-            Votre parc ?
-          </span>
-        </h1>
-        <p className="mt-8 max-w-2xl font-sans text-xl font-light text-white md:text-2xl">
-          Reprise directe de flottes de véhicules utilitaires et tracteurs
-          routiers. Sans courtier. Offre ferme sous 48h.
-        </p>
-        <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:justify-center">
-          <Button variant="cta" size="lg" nativeButton={false} render={<Link href="#contact" />}>
-            Demander une offre
-          </Button>
-          <Button
-            variant="ctaOutline"
-            size="lg"
-            nativeButton={false}
-            render={<Link href="#processus" />}
+
+      {/* Bottom-weighted gradient — image breathes at top, text sits cleanly at bottom */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10" />
+
+      {/* All content sits directly on the gradient — one unified piece */}
+      <div className="relative z-10 mt-auto px-8 pb-14 md:px-16 md:pb-18">
+        <div className="max-w-2xl">
+          <p
+            className="font-sans text-[0.7rem] font-medium tracking-[0.22em] uppercase text-white/65 mb-6"
+            style={{ animation: "fadeUp 0.6s ease 0.1s both" }}
           >
-            Comment ça marche
-          </Button>
-        </div>
-        <div className="mt-20 flex flex-wrap items-center justify-center gap-4 font-sans text-xs tracking-[0.25em] text-[#888888] uppercase sm:gap-0">
-          <span>Acheteurs directs</span>
-          <span className="hidden h-3 w-px bg-[#222222] sm:inline" aria-hidden />
-          <span>10 à 50 unités</span>
-          <span className="hidden h-3 w-px bg-[#222222] sm:inline" aria-hidden />
-          <span>Paiement sécurisé</span>
+            Acheteur direct — Flotte poids lourds
+          </p>
+
+          <h1
+            className="font-heading text-[clamp(3.2rem,6vw,6.5rem)] leading-[0.93] tracking-[0.02em] text-white mb-7"
+            style={{ animation: "fadeUp 0.6s ease 0.2s both" }}
+          >
+            Vous cédez.<br />
+            Nous achetons.<br />
+            <em className="font-serif italic text-white/60">Vite.</em>
+          </h1>
+
+          <p
+            className="font-sans text-[0.95rem] leading-[1.72] text-white/78 mb-10 max-w-[460px]"
+            style={{ animation: "fadeUp 0.6s ease 0.3s both" }}
+          >
+            Parc Export rachète les flottes de poids lourds directement aux
+            transporteurs français.{" "}
+            <strong className="font-medium text-white/90">
+              Offre ferme sous 72h. Enlèvement sous deux semaines.
+            </strong>{" "}
+            Sans intermédiaire, sans dossier complexe.
+          </p>
+
+          <div
+            className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-12"
+            style={{ animation: "fadeUp 0.6s ease 0.4s both" }}
+          >
+            <Link
+              href="#contact"
+              className="inline-block bg-[#f5f2ec] text-[#0e0e0e] font-sans text-[0.78rem] font-medium tracking-[0.15em] uppercase py-[1rem] px-8 hover:bg-white transition-colors"
+            >
+              Demander une offre
+            </Link>
+            <p className="font-sans text-[0.74rem] text-white/55 tracking-[0.04em]">
+              Réponse sous 72h — aucun engagement
+            </p>
+          </div>
+
+          {/* Stats — part of the composition, separated by a hairline */}
+          <div
+            className="border-t border-white/15 pt-6 grid grid-cols-2 sm:grid-cols-4 gap-y-5"
+            style={{ animation: "fadeUp 0.6s ease 0.5s both" }}
+          >
+            {STATS.map((stat) => (
+              <div key={stat.number}>
+                <p className="font-heading text-[1.85rem] tracking-[0.04em] text-white leading-none mb-1">
+                  {stat.number}
+                </p>
+                <p className="font-sans text-[0.63rem] text-white/58 uppercase tracking-[0.08em]">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

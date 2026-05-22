@@ -5,6 +5,7 @@ export default {
     extend: {
       fontFamily: {
         heading: ["var(--font-heading)", "sans-serif"],
+        serif: ["var(--font-serif)", "serif"],
       },
       borderRadius: {
         none: "0",

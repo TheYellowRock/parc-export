@@ -1,59 +1,66 @@
-const steps = [
+import type { ReactNode } from "react";
+
+const steps: { n: string; title: string; body: ReactNode }[] = [
   {
     n: "01",
-    title: "Envoyez votre parc",
-    body: "Modèles, années, kilométrage, état général. Un email ou ce formulaire suffit.",
+    title: "Vous nous envoyez la liste",
+    body: "Modèle, année, kilométrage, état général. Un email suffit. Pas besoin de photos dans un premier temps — on travaille sur la base de vos informations.",
   },
   {
     n: "02",
-    title: "Recevez une offre ferme",
-    body: "Sous 48 heures ouvrées, sans engagement de votre côté.",
+    title: "Nous faisons une offre ferme",
+    body: (
+      <>
+        Sous{" "}
+        <mark className="bg-[#e8c84a] px-1 font-medium not-italic" style={{ background: "#e8c84a" }}>
+          72 heures ouvrées
+        </mark>
+        , vous recevez une offre chiffrée, par unité. Prix du marché — parfois au-dessus selon
+        l&apos;état. L&apos;offre est ferme : pas de renégociation après acceptation.
+      </>
+    ),
   },
   {
     n: "03",
-    title: "Transaction & enlèvement",
-    body: "Signature, virement, reprise logistique. Nous gérons tout.",
+    title: "On organise l'enlèvement",
+    body: (
+      <>
+        Vous acceptez, nous coordonnons. Enlèvement à vos dépôts sous{" "}
+        <mark className="bg-[#e8c84a] px-1 font-medium not-italic" style={{ background: "#e8c84a" }}>
+          deux semaines
+        </mark>
+        , à notre charge. Paiement à la livraison selon les modalités convenues.
+      </>
+    ),
   },
-] as const;
+];
 
 export function HowItWorksSection() {
   return (
-    <section
-      id="processus"
-      className="bg-white px-8 py-32 md:px-16 md:py-40"
-    >
-      <div className="mx-auto max-w-7xl">
-        <p className="mb-16 font-sans text-xs tracking-[0.3em] text-[#0a0a0a] uppercase">
-          Processus
-        </p>
-        <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 className="font-heading max-w-sm text-6xl leading-none tracking-wide text-[#0a0a0a] uppercase md:text-7xl">
-              Trois étapes. Pas une de plus.
-            </h2>
-          </div>
-          <div>
-            {steps.map((step, i) => (
-              <div
-                key={step.n}
-                className={`relative border-[#e5e5e5] pt-10 pb-14 ${i > 0 ? "border-t" : ""}`}
-              >
-                <div className="relative min-h-[7rem]">
-                  <span className="font-heading pointer-events-none absolute -top-2 left-0 text-8xl leading-none text-[#e5e5e5] select-none">
-                    {step.n}
-                  </span>
-                  <div className="relative z-10 pl-4 pt-10 md:pl-8">
-                    <h3 className="font-sans text-2xl font-semibold text-[#0a0a0a]">
-                      {step.title}
-                    </h3>
-                    <p className="mt-4 max-w-lg font-sans text-base leading-relaxed text-[#444444]">
-                      {step.body}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+    <section id="processus" className="bg-[#f5f2ec] border-t border-[#d4cfc5] px-8 py-28 md:px-16">
+      <div className="max-w-7xl mx-auto">
+        <div className="max-w-[520px] mb-20">
+          <p className="font-sans text-[0.72rem] font-medium tracking-[0.2em] uppercase text-[#6b6b6b] mb-4">
+            Comment ça marche
+          </p>
+          <h2 className="font-heading text-[clamp(2.5rem,4vw,3.8rem)] leading-none tracking-[0.02em] text-[#0e0e0e] mb-6">
+            Trois étapes.<br />C&apos;est tout.
+          </h2>
+          <p className="font-sans text-[1rem] leading-[1.75] text-[#3a3a3a]">
+            Nous avons conçu notre process pour que la cession de flotte soit aussi simple que
+            possible pour vous. Pas de visite surprise, pas de rapport d&apos;expertise
+            interminable, pas de délai qui s&apos;étire.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-px bg-[#d4cfc5] border border-[#d4cfc5]">
+          {steps.map((step) => (
+            <div key={step.n} className="bg-[#f5f2ec] p-10 md:p-12">
+              <p className="font-heading text-8xl leading-none text-[#d4cfc5] mb-6">{step.n}</p>
+              <h3 className="font-sans text-[1rem] font-medium text-[#0e0e0e] mb-3">{step.title}</h3>
+              <p className="font-sans text-[0.9rem] leading-[1.65] text-[#4a4a4a]">{step.body}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

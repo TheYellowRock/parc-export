@@ -1,41 +1,61 @@
-import Image from "next/image";
-import Link from "next/link";
+const vehicleTypes = [
+  "Tracteurs routiers (semi-remorques)",
+  "Porteurs frigorifiques et bâchés",
+  "Camions-bennes et amplirolls",
+  "Véhicules spéciaux sur étude",
+  "Lots mixtes acceptés",
+] as const;
 
-import { Button } from "@/components/ui/button";
-
-const SPLIT_IMAGE =
-  "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=2000&q=80";
+const eligibilityCriteria = [
+  "À partir de 3 unités par opération",
+  "Véhicules de 2 à 10 ans (selon état)",
+  "Tout kilométrage — étude au cas par cas",
+  "En état roulant ou panne mécanique",
+  "Partout en France métropolitaine",
+] as const;
 
 export function SplitImageSection() {
   return (
-    <section className="bg-[#0a0a0a] py-32">
-      <div className="grid min-h-[420px] lg:min-h-[560px] lg:grid-cols-2">
-        <div className="relative min-h-[320px] lg:min-h-0">
-          <Image
-            src={SPLIT_IMAGE}
-            alt=""
-            fill
-            className="object-cover"
-            sizes="(min-width: 1024px) 50vw, 100vw"
-          />
-        </div>
-        <div className="flex flex-col justify-center bg-[#0a0a0a] p-10 md:p-16">
-          <p className="font-sans text-xs tracking-[0.3em] text-[#F5C400] uppercase">
-            Ce que nous achetons
-          </p>
-          <h2 className="mt-4 font-heading text-5xl leading-none tracking-wide text-white uppercase">
-            Tracteurs routiers, porteurs, flottes complètes.
-          </h2>
-          <p className="mt-6 max-w-xl font-sans text-base leading-relaxed text-[#888888]">
-            Volvo FH, Scania R et S, DAF XF, Mercedes Actros, MAN TGX.
-            Véhicules de 2016 à 2023. Kilométrage jusqu&apos;à 1 million de km.
-            Nous n&apos;avons pas peur de l&apos;usure — nous avons peur de
-            perdre votre temps.
-          </p>
-          <div className="mt-10">
-            <Button variant="cta" size="lg" nativeButton={false} render={<Link href="#contact" />}>
-              Nous contacter
-            </Button>
+    <section id="vehicules" className="bg-[#ede9e1] border-t border-[#d4cfc5] px-8 py-28 md:px-16">
+      <div className="max-w-7xl mx-auto">
+        <p className="font-sans text-[0.72rem] font-medium tracking-[0.2em] uppercase text-[#6b6b6b] mb-4">
+          Véhicules recherchés
+        </p>
+        <h2 className="font-heading text-[clamp(2.5rem,4vw,3.8rem)] leading-none tracking-[0.02em] text-[#0e0e0e] mb-16">
+          Ce que nous achetons
+        </h2>
+        <div className="grid md:grid-cols-2 gap-16">
+          <div>
+            <h3 className="font-sans text-[0.72rem] font-medium tracking-[0.2em] uppercase text-[#6b6b6b] mb-6 pb-4 border-b border-[#d4cfc5]">
+              Types de véhicules
+            </h3>
+            <ul>
+              {vehicleTypes.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-3 font-sans text-[0.95rem] text-[#2a2a2a] py-3 border-b border-[#d4cfc5] leading-[1.6]"
+                >
+                  <span className="w-[5px] h-[5px] bg-[#e8c84a] flex-shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-sans text-[0.72rem] font-medium tracking-[0.2em] uppercase text-[#6b6b6b] mb-6 pb-4 border-b border-[#d4cfc5]">
+              Critères d&apos;éligibilité
+            </h3>
+            <ul>
+              {eligibilityCriteria.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-3 font-sans text-[0.95rem] text-[#2a2a2a] py-3 border-b border-[#d4cfc5] leading-[1.6]"
+                >
+                  <span className="w-[5px] h-[5px] bg-[#e8c84a] flex-shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
