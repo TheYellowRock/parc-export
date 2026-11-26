@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "parc-export", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "C:/Users/medam/OneDrive/Desktop/parc-export", "run", "dev", "--", "-p", "3123"], "port": 3123 }
+  ]
+}
